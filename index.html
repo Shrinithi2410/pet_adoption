@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>All Pets</h1>
+
+{% if pets %}
+<div class="grid">
+  {% for p in pets %}
+  <div class="card">
+    <div class="card-head">
+      <h3>{{ p.name }}</h3>
+      <span class="badge {{ p.status|lower }}">{{ p.status }}</span>
+    </div>
+    <p class="muted">{{ p.animal_type }} • Age: {{ p.age }}</p>
+    <p>{{ p.description or "No description." }}</p>
+    <div class="row">
+      <a class="btn" href="{{ url_for('pet_detail', pet_id=p._id) }}">View</a>
+      {% if p.status != "Adopted" %}
+        <a class="btn outline" href="{{ url_for('apply', pet_id=p._id) }}">Apply</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p>No pets yet. Add one!</p>
+{% endif %}
+{% endblock %}

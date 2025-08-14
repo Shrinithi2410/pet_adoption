@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>All Applications</h1>
+
+{% if apps %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Pet</th>
+      <th>Applicant</th>
+      <th>Score</th>
+      <th>Recommended</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in apps %}
+    <tr>
+      <td>{{ a.pet_name }}</td>
+      <td>{{ a.applicant.full_name }}</td>
+      <td>{{ a.score }}</td>
+      <td>{{ "Yes" if a.recommended else "No" }}</td>
+      <td class="cap">{{ a.status }}</td>
+      <td>
+        <form method="post" action="{{ url_for('update_application_status', app_id=a._id) }}" class="row gap">
+          <input type="hidden" name="status" value="approved" />
+          <button class="btn small" {% if a.status != 'pending' %}disabled{% endif %}>Approve</button>
+        </form>
+        <form method="post" action="{{ url_for('update_application_status', app_id=a._id) }}" class="row gap">
+          <input type="hidden" name="status" value="rejected" />
+          <button class="btn small outline" {% if a.status != 'pending' %}disabled{% endif %}>Reject</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No applications yet.</p>
+{% endif %}
+{% endblock %}

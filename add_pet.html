@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add a Pet</h1>
+<form method="post" class="form">
+  <label>Name
+    <input name="name" required />
+  </label>
+
+  <label>Type (Dog/Cat/…)
+    <input name="animal_type" required />
+  </label>
+
+  <label>Age
+    <input name="age" required />
+  </label>
+
+  <label>Description
+    <textarea name="description" rows="3" placeholder="Friendly, playful…"></textarea>
+  </label>
+
+  <button class="btn" type="submit">Save</button>
+</form>
+{% endblock %}

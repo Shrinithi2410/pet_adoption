@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="link" href="{{ url_for('home') }}">&larr; Back</a>
+<div class="card">
+  <div class="card-head">
+    <h2>{{ pet.name }}</h2>
+    <span class="badge {{ pet.status|lower }}">{{ pet.status }}</span>
+  </div>
+  <p class="muted">{{ pet.animal_type }} • Age: {{ pet.age }}</p>
+  <p>{{ pet.description or "No description." }}</p>
+
+  {% if pet.status != "Adopted" %}
+    <a class="btn" href="{{ url_for('apply', pet_id=pet._id) }}">Apply to adopt</a>
+  {% endif %}
+</div>
+
+<h3>Applications for {{ pet.name }}</h3>
+{% if applications %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Applicant</th><th>Score</th><th>Recommended</th><th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in applications %}
+    <tr>
+      <td>{{ a.applicant.full_name }}</td>
+      <td>{{ a.score }}</td>
+      <td>{{ "Yes" if a.recommended else "No" }}</td>
+      <td class="cap">{{ a.status }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No applications yet.</p>
+{% endif %}
+{% endblock %}
